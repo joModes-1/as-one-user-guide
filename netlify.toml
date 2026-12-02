@@ -1,0 +1,16 @@
+# Used automatically if you deploy this folder on Netlify.
+# There is nothing to build: the folder is the website.
+[build]
+  publish = "."
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+# Pictures can be replaced often, so don't let browsers keep old copies for long.
+[[headers]]
+  for = "/images/*"
+  [headers.values]
+    Cache-Control = "public, max-age=300"

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AsOne User Guide</title>
+  <meta name="description" content="Step-by-step guide to using the AsOne Logistics system: ordering, receiving and shipping school uniforms. No technical knowledge needed.">
+  <meta name="theme-color" content="#205269">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip" href="#app">Skip to the guide</a>
+
+  <header class="topbar">
+    <div class="topbar-in">
+      <button id="side-btn" class="icon-btn side-btn" type="button" aria-label="Open the page menu">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <span>Menu</span>
+      </button>
+      <a class="brand" href="#/" aria-label="AsOne User Guide, home">
+        <img src="assets/favicon.svg" width="34" height="34" alt="">
+        <span><b>AsOne</b> User Guide</span>
+      </a>
+      <nav class="topnav" aria-label="Main">
+        <a href="#/" data-route="home">Home</a>
+        <a href="#/start" data-route="start">Getting started</a>
+        <details class="role-menu">
+          <summary data-route="role">My job ▾</summary>
+          <div id="role-menu-list"></div>
+        </details>
+      </nav>
+      <div class="search">
+        <label for="q" class="sr-only">Search the guide</label>
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="q" type="search" placeholder="Search the guide…" autocomplete="off">
+        <div class="results" id="results" hidden></div>
+      </div>
+      <button id="print-btn" class="icon-btn" type="button" aria-label="Print this page">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4a1 1 0 0 1-1-1v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6a1 1 0 0 1-1 1h-2"/><rect x="6" y="14" width="12" height="7"/></svg>
+        <span>Print</span>
+      </button>
+    </div>
+  </header>
+
+  <div id="side-scrim" class="scrim"></div>
+  <div id="shell" class="shell">
+    <aside id="sidebar" class="sidebar" aria-label="On this page"></aside>
+    <main id="app" tabindex="-1">
+      <noscript><div class="wrap"><p>This guide needs JavaScript switched on in your browser to show its pages.</p></div></noscript>
+    </main>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-in">
+      <p><b>Need help?</b> Ask your supervisor. Tell them the order number, what you clicked, and what the screen said.</p>
+      <p>The AsOne system lives at <a id="sys-link" href="https://logistics.asoneministries.org" target="_blank" rel="noopener">logistics.asoneministries.org</a> · <a href="#/images">Screenshot checklist</a></p>
+    </div>
+  </footer>
+
+  <div id="lightbox" class="lightbox" hidden role="dialog" aria-modal="true" aria-label="Enlarged picture">
+    <button type="button" aria-label="Close picture">✕ Close</button>
+    <img alt="">
+    <p></p>
+  </div>
+
+  <script>
+    /* Set showEmptySlots to false before you go live if some pictures are still
+       missing: empty "Screenshot goes here" boxes will then be hidden from readers.
+       Leave it true while you are still adding pictures. */
+    window.GUIDE_SETTINGS = { showEmptySlots: true };
+  </script>
+  <script src="js/content.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    (function () {
+      var list = document.getElementById("role-menu-list");
+      list.innerHTML = window.GUIDE.roles.map(function (r) {
+        return '<a href="#/role/' + r.id + '">' + r.name + "</a>";
+      }).join("");
+      document.getElementById("sys-link").href = window.GUIDE.site.url;
+      var rm = document.querySelector(".role-menu");
+      list.addEventListener("click", function () { rm.open = false; });
+      document.addEventListener("click", function (e) { if (!e.target.closest(".role-menu")) rm.open = false; });
+    })();
+  </script>
+</body>
+</html>
